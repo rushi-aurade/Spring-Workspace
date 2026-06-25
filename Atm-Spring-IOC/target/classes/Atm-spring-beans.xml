@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="hpprint" class="in.rushikesh.beans.HpPrinter"></bean>
+	<bean id="sonyprint" class="in.rushikesh.beans.SonyPrinter"></bean>
+	<bean id="atm" class="in.rushikesh.beans.ATM">
+		<constructor-arg name="printer" ref="sonyprint"></constructor-arg>
+		<property name="printer"  ref = "hpprint"></property>
+	</bean>
+</beans>
